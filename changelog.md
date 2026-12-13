@@ -1,3 +1,14 @@
+## [Unreleased]
+
+### Changed
+-   Ported BedrockIfy to Minecraft 26.4 on Fabric. This version requires Java 25, Fabric Loader 0.20.1 or newer and Fabric API 0.169.4 or newer.
+-   Updated inventory highlights to follow both mouse and keyboard selection.
+-   Deferred AppleSkin overlay opacity support until AppleSkin is available for 26.4.
+
+### Fixed
+-   Prevented duplicate BedrockIfy buttons when reopening the Options screen.
+-   Applied the Bedrock toolbar style to the hotbar and offhand backgrounds while keeping the attack indicator readable.
+
 ## [1.11.8] - 2026-07-18
 
 Available versions:

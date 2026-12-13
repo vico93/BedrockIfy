@@ -36,7 +36,7 @@ All Features are customizable through the In-Game BedrockIfy Settings Menu!
 ![Bedrock Sun Glare example](https://github.com/juancarloscp52/BedrockIfy/blob/1.19.4/readme%20images/darksky.gif)
 
 ## Installation:
-This mod requires [Fabric](https://fabricmc.net/use/) and [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), or [Quilt](https://quiltmc.org/install/) with the [Quilted Fabric API](https://modrinth.com/mod/qsl) 
+This branch targets Minecraft Java Edition 26.4.x. It requires Java 25, [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer, and [Fabric API](https://modrinth.com/mod/fabric-api) 0.169.4 or newer for your Minecraft version. Cloth Config is bundled. Mod Menu is optional.
 You can download BedrockIfy from the _[releases](https://github.com/juancarloscp52/BedrockIfy/releases)_ tab in GitHub, through the [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bedrockify) page or [Modrinth](https://modrinth.com/mod/bedrockify).
 Drop BedrockIfy and Fabric API JARs inside the mods folder.
 ## Building from source:
@@ -50,7 +50,7 @@ Under Windows
 ```shell script
 git clone https://github.com/juancarloscp52/BedrockIfy/
 cd BedrockIfy
-gradlew build
+.\gradlew.bat build
 ```
 You can find the built JARs inside BedrockIfy/build/libs
 
