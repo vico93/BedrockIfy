@@ -21,7 +21,7 @@ import java.util.List;
 @Mixin(Screen.class)
 public abstract class ExtendScreenMixin extends AbstractContainerEventHandler implements Renderable {
     @Shadow
-    protected @Final Component title;
+    public abstract Component getTitle();
     @Shadow
     protected @Final Minecraft minecraft;
     @Shadow
@@ -35,13 +35,13 @@ public abstract class ExtendScreenMixin extends AbstractContainerEventHandler im
     @Accessor("renderables")
     protected abstract List<Renderable> bedrockify$access_getRenderables();
 
-    @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", shift = At.Shift.AFTER), cancellable = true)
-    protected void bedrockify$screenRender_AfterRenderBG(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", shift = At.Shift.AFTER), cancellable = true)
+    protected void bedrockify$screenRender_AfterRenderBG(GuiGraphicsExtractor context, CallbackInfo ci) {
         // Empty body for overridable mixin
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    protected void bedrockify$screenRender_AtHead(GuiGraphicsExtractor context, int mouseX, int mouseY, float alpha, CallbackInfo ci) {
+    protected void bedrockify$screenRender_AtHead(GuiGraphicsExtractor context, CallbackInfo ci) {
         // Empty body for overridable mixin
     }
 }

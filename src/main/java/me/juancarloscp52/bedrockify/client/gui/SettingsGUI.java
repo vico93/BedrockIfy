@@ -159,10 +159,9 @@ public class SettingsGUI {
 
     public Component[] wrapLines(Component text){
         List<FormattedText> lines = Minecraft.getInstance().font.getSplitter().splitLines(text,Math.max(Minecraft.getInstance().getWindow().getGuiScaledWidth()/2 - 43,170), Style.EMPTY);
-        lines.getFirst().getString();
         Component[] textLines = new Component[lines.size()];
         for (int i = 0; i < lines.size(); i++) {
-            textLines[i]= Component.literal(lines.get(i).getString());
+            textLines[i]= Component.literal(lines.get(i).getString(Short.MAX_VALUE));
         }
         return textLines;
     }

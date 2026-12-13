@@ -14,6 +14,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.CommonColors;
+import net.minecraft.util.Prediction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -90,14 +92,14 @@ public interface BedrockCauldronBehavior {
         if (entity.isPresent()) {
             // The Cauldron already has color.
             final int currentColor = entity.get().getTintColor();
-            nextColor = ColorBlenderHelper.blendColors(currentColor, Objects.requireNonNull(stack.get(DataComponents.DYE)).getTextureDiffuseColor());
+            nextColor = ColorBlenderHelper.blendColors(currentColor, CommonColors.TEXTURE_TINT_COLORS.pick(Objects.requireNonNull(stack.get(DataComponents.DYE))));
             if (nextColor == currentColor) {
                 return InteractionResult.SUCCESS;
             }
             level = state.getValue(ColoredWaterCauldronBlock.LEVEL);
         } else {
             // Otherwise it may be Water Cauldron.
-            nextColor = Objects.requireNonNull(stack.get(DataComponents.DYE)).getTextureDiffuseColor();
+            nextColor = CommonColors.TEXTURE_TINT_COLORS.pick(Objects.requireNonNull(stack.get(DataComponents.DYE)));
             level = ColoredWaterCauldronBlock.getLevelFromWaterCauldronState(state);
         }
 
@@ -333,7 +335,7 @@ public interface BedrockCauldronBehavior {
                     player.setItemInHand(hand, result);
                 } else {
                     if (!player.getInventory().add(result)) {
-                        player.drop(result, false);
+                        player.drop(result, false, Prediction.SERVER_ONLY);
                     }
                     player.setItemInHand(hand, stack);
                 }

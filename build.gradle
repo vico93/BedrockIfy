@@ -41,9 +41,8 @@ repositories {
 		name = 'TerraformersMC'
 		url = 'https://maven.terraformersmc.com/'
 	}
-	maven { url "https://maven.shedaniel.me/" }
-	maven { url "https://maven.ryanliptak.com/" } // AppleSkin
-	maven { url "https://api.modrinth.com/maven" } // Iris
+	maven { url = "https://maven.shedaniel.me/" }
+	maven { url = "https://api.modrinth.com/maven" } // Iris
 }
 
 dependencies {
@@ -61,9 +60,6 @@ dependencies {
 	}
 	include "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
 
-	compileOnly ("squeek.appleskin:appleskin-fabric:${project.apple_skin}") {
-		transitive = false
-	}
 //	compileOnly  "maven.modrinth:detail-armor-bar:${project.dab_version}"
 
 	// TODO: Have there been any significant changes to running JUnit with Fabric since MC26.1?

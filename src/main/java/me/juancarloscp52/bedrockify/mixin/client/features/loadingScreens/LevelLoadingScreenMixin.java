@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 import net.minecraft.util.Mth;
 import net.minecraft.server.level.progress.ChunkLoadStatusView;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LevelLoadingScreen.class)
 public abstract class LevelLoadingScreenMixin extends Screen {
-    @Shadow @Final private LevelLoadTracker loadTracker;
+    @Shadow private LevelLoadTracker loadTracker;
 
     @Shadow private long lastNarration;
 
@@ -31,7 +30,7 @@ public abstract class LevelLoadingScreenMixin extends Screen {
      * Draws the loading screen widget and allows to toggle the chunk map loading widget.
      */
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo info) {
+    public void render(GuiGraphicsExtractor context, CallbackInfo info) {
         if(!BedrockifyClient.getInstance().settings.isLoadingScreenEnabled())
             return;
 
@@ -48,7 +47,7 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 
         ChunkLoadStatusView chunkLoadMap = loadTracker.statusView();
         if (BedrockifyClient.getInstance().settings.isShowChunkMapEnabled() && loadTracker.hasProgress() && chunkLoadMap !=null )
-            LevelLoadingScreen.extractChunksForRendering(context, xPosition, yPosition + yPosition / 2 + 89 / 4, 1, 0, chunkLoadMap);
+            LevelLoadingScreen.extractChunksForRendering(context, xPosition, yPosition + yPosition / 2 + 89 / 4, 1, 0, chunkLoadMap, false);
 
         info.cancel();
     }

@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import me.juancarloscp52.bedrockify.client.BedrockifyClient;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.world.entity.player.Player;
@@ -27,8 +26,8 @@ public abstract class GuiMixin {
     private float pickedItemCooldownLeft = 0.0f;
 
     @Inject(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getPopTime()I"))
-    private void captureItemStack(GuiGraphicsExtractor context, int x, int y, DeltaTracker tickCounter, Player player, ItemStack stack, int seed, CallbackInfo ci) {
-        pickedItemCooldownLeft = stack.getPopTime() - tickCounter.getGameTimeDeltaPartialTick(true);
+    private void captureItemStack(GuiGraphicsExtractor context, int x, int y, Player player, ItemStack stack, int seed, CallbackInfo ci) {
+        pickedItemCooldownLeft = stack.getPopTime() - context.deltaTracker().getGameTimeDeltaPartialTick(false);
     }
 
     @WrapOperation(method = "extractSlot", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;scale(FF)Lorg/joml/Matrix3x2f;"))

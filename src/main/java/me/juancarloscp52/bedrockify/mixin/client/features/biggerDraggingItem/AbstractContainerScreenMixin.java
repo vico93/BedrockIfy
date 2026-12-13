@@ -17,16 +17,16 @@ public abstract class AbstractContainerScreenMixin {
     @Unique
     private static final float MULTIPLIER = 1.3f;
 
-    @WrapOperation(method = "extractCarriedItem", at= @At(value = "INVOKE",target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractFloatingItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V"))
-    private void drawBiggerItem(AbstractContainerScreen<?> instance, GuiGraphicsExtractor drawContext, ItemStack stack, int xPosition, int yPosition, String amountText, Operation<Void> original){
+    @WrapOperation(method = "extractCarriedItem", at= @At(value = "INVOKE",target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractFloatingItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/item/ItemStack;II)V"))
+    private void drawBiggerItem(AbstractContainerScreen<?> instance, GuiGraphicsExtractor drawContext, ItemStack stack, int xPosition, int yPosition, Operation<Void> original){
         BedrockifyClientSettings settings = BedrockifyClient.getInstance().settings;
         if(!settings.isBiggerIconsEnabled()){
-            original.call(instance, drawContext,stack, xPosition, yPosition, amountText);
+            original.call(instance, drawContext, stack, xPosition, yPosition);
             return;
         }
         drawContext.pose().pushMatrix();
         drawContext.pose().scale(MULTIPLIER);
-        original.call(instance, drawContext, stack, Mth.ceil(xPosition/ MULTIPLIER)-2, Mth.ceil(yPosition/ MULTIPLIER)-2, amountText);
+        original.call(instance, drawContext, stack, Mth.ceil(xPosition/ MULTIPLIER)-2, Mth.ceil(yPosition/ MULTIPLIER)-2);
         drawContext.pose().popMatrix();
     }
 

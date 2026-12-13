@@ -2,10 +2,9 @@
   "required": true,
   "minVersion": "0.8",
   "package": "me.juancarloscp52.bedrockify.mixin",
-  "compatibilityLevel": "JAVA_16",
+  "compatibilityLevel": "JAVA_25",
   "plugin": "me.juancarloscp52.bedrockify.mixin.BedrockIfyMixinPlugin",
   "client": [
-    "client.core.bedrockIfyButton.ExtendScreenMixin",
     "client.core.bedrockIfyButton.OptionsScreenMixin",
     "client.core.clientRenderTimer.MinecraftMixin",
     "client.features.bedrockShading.lightBlock.AbstractTerrainRenderContextMixin",
@@ -31,8 +30,6 @@
     "client.features.hudOpacity.JumpableVehicleBarRendererMixin",
     "client.features.hudOpacity.LocatorBarRendererMixin",
     "client.features.hudOpacity.SubtitleOverlayMixin",
-    "client.features.hudOpacity.appleskin.HUDOverlayHandlerMixin",
-
 
     "client.features.idleHandAnimations.ItemInHandRendererMixin",
     "client.features.loadingScreens.fancyMenu.ConnectScreenMixin",
@@ -53,9 +50,8 @@
     "client.features.screenSafeArea.LocatorBarRendererMixin",
     "client.features.screenSafeArea.SubtitleOverlayMixin",
 
-    "client.features.slotHighlight.AbstractContainerScreenMixin",
+    "client.features.slotHighlight.SlotWidgetMixin",
     "client.features.useAnimations.ClientPacketListenerMixin",
-    "client.features.useAnimations.LocalPlayerMixin",
     "client.features.useAnimations.MultiPlayerGameModeMixin",
     "client.features.worldColorNoise.BiomeColorsMixin"
   ],
@@ -77,8 +73,7 @@
     "common.features.fireAspect.TntBlockMixin",
     "common.features.recipes.FireworkStarFadeRecipeMixin",
     "common.features.recipes.FireworkStarRecipeMixin",
-    "common.features.recipes.RecipeManagerMixin",
-    "common.features.worldGeneration.TreeFeaturesInvoker",
+    "common.features.recipes.RecipeMapMixin",
 
     "common.workaround.cauldron.TagLoaderMixin"
   ],

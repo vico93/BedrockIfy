@@ -2,7 +2,6 @@ package me.juancarloscp52.bedrockify.client.features.hudOpacity;
 
 import me.juancarloscp52.bedrockify.client.BedrockifyClient;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
 
 public class HudOpacity {
 
@@ -51,6 +50,6 @@ public class HudOpacity {
     }
 
     private void clampOpacity(float minimum) {
-        currentOpacity = Mth.clamp(currentOpacity, minimum, 1f);
+        currentOpacity = Math.clamp(currentOpacity, minimum, 1f);
     }
 }

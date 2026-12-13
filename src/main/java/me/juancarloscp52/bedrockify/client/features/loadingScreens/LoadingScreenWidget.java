@@ -3,7 +3,7 @@ package me.juancarloscp52.bedrockify.client.features.loadingScreens;
 import com.google.common.collect.Sets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.LogoRenderer;
 import net.minecraft.client.server.IntegratedServer;
@@ -11,7 +11,6 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.GameType;
 
 import java.util.List;
@@ -116,7 +115,7 @@ public class LoadingScreenWidget {
     }
 
     private void renderLoadingWidget(GuiGraphicsExtractor drawContext, int x, int y) {
-        drawContext.blit(RenderPipelines.GUI_TEXTURED, WIDGET_TEXTURE, x - 256 / 2, y - 89 / 2, 0, 0, 256, 89, 256, 256);
+        drawContext.blit(GuiPipeline.TEXTURED, WIDGET_TEXTURE, x - 256 / 2, y - 89 / 2, 0, 0, 256, 89, 256, 256);
     }
 
 
@@ -143,10 +142,10 @@ public class LoadingScreenWidget {
 
 
     private void renderLoadingBar(GuiGraphicsExtractor drawContext, int x, int y, int progress) {
-        int barProgress = (int) ((Mth.clamp(progress,0,100)/100.0f) * 223.0f);
-        drawContext.blit(RenderPipelines.GUI_TEXTURED, WIDGET_TEXTURE, x - 111, y + 26, 0, 89, 222, 5, 256, 256);
+        int barProgress = (int) ((Math.clamp(progress,0,100)/100.0f) * 223.0f);
+        drawContext.blit(GuiPipeline.TEXTURED, WIDGET_TEXTURE, x - 111, y + 26, 0, 89, 222, 5, 256, 256);
         if (barProgress > 0)
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, WIDGET_TEXTURE, x - 111, y + 26, 0, 94, barProgress, 5, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, WIDGET_TEXTURE, x - 111, y + 26, 0, 94, barProgress, 5, 256, 256);
     }
 
 }

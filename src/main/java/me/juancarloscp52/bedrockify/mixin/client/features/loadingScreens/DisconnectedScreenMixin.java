@@ -40,10 +40,10 @@ public abstract class DisconnectedScreenMixin extends ExtendScreenMixin {
      * Renders the loading screen widget.
      */
     @Override
-    public void bedrockify$screenRender_AtHead(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float alpha, CallbackInfo ci) {
-        super.bedrockify$screenRender_AtHead(drawContext, mouseX, mouseY, alpha, ci);
+    public void bedrockify$screenRender_AtHead(GuiGraphicsExtractor drawContext, CallbackInfo ci) {
+        super.bedrockify$screenRender_AtHead(drawContext, ci);
         if(!BedrockifyClient.getInstance().settings.isLoadingScreenEnabled())
             return;
-        LoadingScreenWidget.getInstance().render(drawContext, width / 2, height / 2, this.title, this.details.reason(), -1);
+        LoadingScreenWidget.getInstance().render(drawContext, width / 2, height / 2, getTitle(), this.details.reason(), -1);
     }
 }

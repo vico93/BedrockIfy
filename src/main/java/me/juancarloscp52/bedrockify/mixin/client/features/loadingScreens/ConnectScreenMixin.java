@@ -7,32 +7,14 @@ import me.juancarloscp52.bedrockify.client.features.loadingScreens.LoadingScreen
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.ConnectScreen;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.Connection;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(ConnectScreen.class)
-public class ConnectScreenMixin extends Screen {
-
-    @Shadow
-    Connection connection;
-    @Shadow boolean aborted;
-    @Shadow @Final
-    Screen parent;
-
-    protected ConnectScreenMixin(Component title) {
-        super(title);
-    }
+public class ConnectScreenMixin {
 
     /**
      * Draws the loading screen widget.
@@ -46,21 +28,10 @@ public class ConnectScreenMixin extends Screen {
         }
     }
 
-    /**
-     * Move the cancel bottom down.
-     */
-    @WrapOperation(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/ConnectScreen;addRenderableWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;"))
-    public <T extends GuiEventListener & Renderable & NarratableEntry> T addDrawableChild(ConnectScreen instance, T drawableElement, Operation<T> original) {
-        if(BedrockifyClient.getInstance().settings.isLoadingScreenEnabled()){
-            return (T) this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, (buttonWidget) -> {
-                this.aborted = true;
-                if (this.connection != null) {
-                    this.connection.disconnect(Component.translatable("connect.aborted"));
-                }
-                this.minecraft.gui.setScreen(this.parent);
-            }).pos(this.width / 2 - 100, (int) Math.ceil(Minecraft.getInstance().getWindow().getGuiScaledHeight() * 0.75D)).width(200).build());
-        } else {
-            return original.call(instance, drawableElement);
-        }
+    // Keep vanilla cancellation, including the pending connection future, and move only the button.
+    @ModifyArg(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button$Builder;bounds(IIII)Lnet/minecraft/client/gui/components/Button$Builder;"), index = 1)
+    private int bedrockify$cancelButtonY(int original) {
+        return BedrockifyClient.getInstance().settings.isLoadingScreenEnabled()
+                ? (int) Math.ceil(Minecraft.getInstance().getWindow().getGuiScaledHeight() * 0.75D) : original;
     }
 }

@@ -37,7 +37,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.*;
 import java.util.List;
@@ -97,7 +96,7 @@ public class BedrockifyClient implements ClientModInitializer {
         bedrockBlockShading = new BedrockBlockShading();
         bedrockSunGlareShading = new BedrockSunGlareShading();
         hudOpacity = new HudOpacity();
-        keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping("bedrockIfy.key.settings", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, BEDROCKIFY_CATEGORY));
+        keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping("bedrockIfy.key.settings", InputConstants.KEY_B, BEDROCKIFY_CATEGORY));
 
         // Register 3D Bobber Entity.
         ModelLayerRegistry.registerModelLayer(FishingBobber3DModel.MODEL_LAYER, FishingBobber3DModel::generateModel);
@@ -127,7 +126,7 @@ public class BedrockifyClient implements ClientModInitializer {
 
         ClientPlayNetworking.registerGlobalReceiver(Bedrockify.CAULDRON_PARTICLE_PAYLOAD.type(), new CauldronParticlePayload.CauldronParticleHandler());
 
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(Bedrockify.MOD_ID, "overlay"), (context, tickCounter) -> BedrockifyClient.getInstance().overlay.renderOverlay(context));
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(Bedrockify.MOD_ID, "overlay"), overlay::renderOverlay);
         ClientTickEvents.END_CLIENT_TICK.register(client-> {
             while (keyBinding.consumeClick()){
                 client.gui.setScreen(settingsGUI.getConfigScreen(client.gui.screen()));

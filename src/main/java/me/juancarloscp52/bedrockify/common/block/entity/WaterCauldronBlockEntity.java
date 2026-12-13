@@ -15,7 +15,8 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.resources.Identifier;
@@ -100,7 +101,7 @@ public class WaterCauldronBlockEntity extends BlockEntity {
         // Reason: To maintain forward compatibility from Bedrockify v1.7
         // Check commit e37f57564d736d455e4a06dcdce259ea0be377de
         if (BuiltInRegistries.ITEM.getValue(this.getFluidId()) instanceof DyeItem dyeItem) {
-            this.setDyeColor(Objects.requireNonNull(new ItemStack(dyeItem).get(DataComponents.DYE)).getTextureDiffuseColor());
+            this.setDyeColor(CommonColors.TEXTURE_TINT_COLORS.pick(Objects.requireNonNull(new ItemStack(dyeItem).get(DataComponents.DYE))));
             valid = true;
         } else if (BuiltInRegistries.BLOCK.getValue(this.getFluidId()) instanceof ColoredWaterCauldronBlock) {
             valid = true;
@@ -160,7 +161,7 @@ public class WaterCauldronBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
     }
 }

@@ -5,10 +5,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import squeek.appleskin.client.HUDOverlayHandler;
 
+// Deferred until AppleSkin publishes a 26.4 build. Check both descriptors before registering again.
 @Pseudo
-@Mixin(HUDOverlayHandler.class)
+@Mixin(targets = "squeek.appleskin.client.HUDOverlayHandler")
 public class HUDOverlayHandlerMixin {
     @ModifyVariable(method = "drawHungerOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/client/Minecraft;IIFZI)V", at = @At("HEAD"),ordinal = 0)
     public float clampAlphaHungerOverlay(float alpha){

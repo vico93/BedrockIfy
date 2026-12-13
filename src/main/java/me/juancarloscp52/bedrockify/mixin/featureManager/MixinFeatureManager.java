@@ -46,7 +46,6 @@ public class MixinFeatureManager {
         features.put(FEAT_CAULDRON, true);
         features.put("common.features.fernBonemeal", true);
         features.put("client.features.hudOpacity", true);
-        features.put("client.features.hudOpacity.appleskin", true);
         features.put("client.features.hudOpacity.detailArmorBar", true);
         features.put("client.features.editionBranding", true);
     }
@@ -55,7 +54,7 @@ public class MixinFeatureManager {
         mixin = mixin.replace("me.juancarloscp52.bedrockify.mixin.","");
         String [] split = mixin.split("\\.");
         mixin = mixin.replace("."+split[split.length-1],"");
-        if(mixin.contains("worldGeneration") || mixin.contains("workaround")){
+        if(mixin.contains("workaround")){
             return true;
         }
         return features.getOrDefault(mixin,false);
@@ -92,7 +91,7 @@ public class MixinFeatureManager {
         Gson gson = new Gson();
         File file = new File("./config/bedrockify/bedrockifyMixins.json");
         if (!file.getParentFile().exists()) {
-            file.getParentFile().mkdir();
+            file.getParentFile().mkdirs();
         }
         try {
             FileWriter fileWriter = new FileWriter(file);
